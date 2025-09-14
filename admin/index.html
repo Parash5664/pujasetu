@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PujaSetu</title>
+    <meta name="description" content="Admin dashboard to view and manage puja bookings">
+    
+    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .admin-header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: var(--spacing-md) 0;
+        }
+        
+        .admin-content {
+            padding: var(--spacing-md) 0;
+        }
+        
+        .bookings-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--spacing-md);
+        }
+        
+        .bookings-table th,
+        .bookings-table td {
+            padding: var(--spacing-sm);
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .bookings-table th {
+            background-color: var(--light-bg);
+            font-weight: 500;
+        }
+        
+        .bookings-table tr:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .no-bookings {
+            text-align: center;
+            padding: var(--spacing-lg);
+            color: #666;
+        }
+        
+        .refresh-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .refresh-btn:hover {
+            background-color: #e68a2e;
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <p>Manage and view puja bookings</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="section admin-content">
+        <div class="container">
+            <button class="refresh-btn" onclick="loadBookings()">Refresh Bookings</button>
+            
+            <div id="bookings-container">
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Timestamp</th>
+                            <th>Service</th>
+                            <th>Date & Time</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>City</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-table-body">
+                        <tr>
+                            <td colspan="8" class="no-bookings">Loading bookings...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>PujaSetu</h3>
+                <p>Book trusted purohits and puja services across Nepal. Connecting devotees with experienced purohits since 2023.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">t</a>
+                    <a href="#" aria-label="Instagram">i</a>
+                    <a href="#" aria-label="YouTube">y</a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="../about.html">About Us</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                    <li><a href="../faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>📧 info@pujasetu.example</li>
+                    <li>📞 +977-XXXXXXXXXX</li>
+                    <li>📍 Kathmandu, Nepal</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <p>&copy; 2023 PujaSetu. All rights reserved. | <a href="../terms.html">Terms & Conditions</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Load bookings when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBookings();
+        });
+        
+        // Function to load bookings from CSV
+        function loadBookings() {
+            fetch('bookings.php')
+                .then(response => response.json())
+                .then(data => {
+                    displayBookings(data);
+                })
+                .catch(error => {
+                    console.error('Error loading bookings:', error);
+                    document.getElementById('bookings-table-body').innerHTML = 
+                        '<tr><td colspan="8" class="no-bookings">Error loading bookings. Please try again.</td></tr>';
+                });
+        }
+        
+        // Function to display bookings in table
+        function displayBookings(bookings) {
+            const tbody = document.getElementById('bookings-table-body');
+            
+            if (bookings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-bookings">No bookings found.</td></tr>';
+                return;
+            }
+            
+            // Clear existing content
+            tbody.innerHTML = '';
+            
+            // Add bookings to table
+            bookings.forEach(booking => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${booking.id}</td>
+                    <td>${booking.timestamp}</td>
+                    <td>${booking.service}</td>
+                    <td>${booking.date} at ${booking.time}</td>
+                    <td>${booking.name}</td>
+                    <td>${booking.phone}</td>
+                    <td>${booking.email || 'N/A'}</td>
+                    <td>${booking.city}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>

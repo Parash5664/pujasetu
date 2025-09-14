@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Puja - PujaSetu</title>
+    <meta name="description" content="Book your puja service with PujaSetu. Choose from our collection of authentic religious ceremonies performed by verified purohits.">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Book a Puja - PujaSetu">
+    <meta property="og:description" content="Book your puja service with PujaSetu. Choose from our collection of authentic religious ceremonies performed by verified purohits.">
+    <meta property="og:image" content="assets/images/og-image.jpg">
+    <meta property="og:url" content="https://pujasetu.example/booking.html">
+    <meta property="og:type" content="website">
+    
+    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="contact-info">
+                <span>📞 +977-XXXXXXXXXX</span>
+                <span>✉️ info@pujasetu.example</span>
+            </div>
+            <button class="language-toggle">EN</button>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                Puja<span>Setu</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="section" style="background-color: var(--light-bg); padding: var(--spacing-md) 0;">
+        <div class="container">
+            <h1>Book a Puja</h1>
+            <p>Fill out the form below to book your puja service with a verified purohit</p>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="section">
+        <div class="container">
+            <div class="booking-form">
+                <div class="stepper">
+                    <div class="step active">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Service & Date</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Location & Contact</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Preferences</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Review & Confirm</div>
+                    </div>
+                </div>
+                
+                <form id="booking-form" action="php/booking.php" method="POST" data-validate="true">
+                    <!-- Step 1: Service & Date -->
+                    <div class="form-step active">
+                        <h2>Service & Date</h2>
+                        <p>Select the puja service and your preferred date and time</p>
+                        
+                        <div class="form-group">
+                            <label for="service">Service <span style="color: var(--error-color);">*</span></label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a puja service</option>
+                                <option value="Akhand Paath">Akhand Paath</option>
+                                <option value="Annaprashan">Annaprashan</option>
+                                <option value="Bhumi Puja">Bhumi Puja</option>
+                                <option value="Ganesh Pujan">Ganesh Pujan</option>
+                                <option value="Griha Pravesh">Griha Pravesh</option>
+                                <option value="Navagraha Shanti">Navagraha Shanti</option>
+                                <option value="Rudrabhishek">Rudrabhishek</option>
+                                <option value="Satyanarayan Puja">Satyanarayan Puja</option>
+                                <option value="Laxmi Puja">Laxmi Puja</option>
+                                <option value="Maha Mrityunjaya Havan">Maha Mrityunjaya Havan</option>
+                            </select>
+                            <div id="service-error" class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="preferred_date">Preferred Date <span style="color: var(--error-color);">*</span></label>
+                                <input type="date" id="preferred_date" name="preferred_date" required>
+                                <div id="preferred_date-error" class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="preferred_time">Preferred Time <span style="color: var(--error-color);">*</span></label>
+                                <input type="time" id="preferred_time" name="preferred_time" required>
+                                <div id="preferred_time-error" class="error-message"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Hidden fields -->
+                        <input type="hidden" id="service_id" name="service_id">
+                        <input type="hidden" id="referrer" name="referrer">
+                        
+                        <!-- Honeypot field for spam protection -->
+                        <div style="display: none;">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website">
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <div></div> <!-- Empty div for spacing -->
+                            <button type="button" class="btn btn-primary btn-next">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Location & Contact -->
+                    <div class="form-step">
+                        <h2>Location & Contact</h2>
+                        <p>Provide your contact information and puja location</p>
+                        
+                        <div class="form-group">
+                            <label for="name">Full Name <span style="color: var(--error-color);">*</span></label>
+                            <input type="text" id="name" name="name" required>
+                            <div id="name-error" class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span style="color: var(--error-color);">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="98XXXXXXXX" required>
+                                <div id="phone-error" class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email">
+                                <div id="email-error" class="error-message"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Address / Location <span style="color: var(--error-color);">*</span></label>
+                            <textarea id="address" name="address" rows="3" required></textarea>
+                            <div id="address-error" class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City / District <span style="color: var(--error-color);">*</span></label>
+                                <select id="city" name="city" required>
+                                    <option value="">Select a city/district</option>
+                                    <option value="Kathmandu">Kathmandu</option>
+                                    <option value="Pokhara">Pokhara</option>
+                                    <option value="Lalitpur">Lalitpur</option>
+                                    <option value="Bhaktapur">Bhaktapur</option>
+                                    <option value="Biratnagar">Biratnagar</option>
+                                    <option value="Birgunj">Birgunj</option>
+                                    <option value="Dharan">Dharan</option>
+                                    <option value="Butwal">Butwal</option>
+                                    <option value="Hetauda">Hetauda</option>
+                                    <option value="Dhangadhi">Dhangadhi</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <div id="city-error" class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="other_city" id="other_city_label" style="display: none;">Specify City / District <span style="color: var(--error-color);">*</span></label>
+                                <input type="text" id="other_city" name="other_city" style="display: none;">
+                                <div id="other_city-error" class="error-message"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-prev">Previous</button>
+                            <button type="button" class="btn btn-primary btn-next">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Preferences & Notes -->
+                    <div class="form-step">
+                        <h2>Preferences & Notes</h2>
+                        <p>Share any special preferences or additional information</p>
+                        
+                        <div class="form-group">
+                            <label for="purohit_preference">Purohit Preference</label>
+                            <select id="purohit_preference" name="purohit_preference">
+                                <option value="">No preference</option>
+                                <option value="male">Male Purohit</option>
+                                <option value="female">Female Purohit</option>
+                                <option value="specific">Specific Purohit (if known)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="additional_notes">Additional Notes</label>
+                            <textarea id="additional_notes" name="additional_notes" rows="4" placeholder="Any special requirements, accessibility needs, or additional information..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="payment_option">Payment Option</label>
+                            <select id="payment_option" name="payment_option">
+                                <option value="cash">Cash on service</option>
+                                <option value="bank">Bank transfer</option>
+                                <option value="digital">Digital wallet</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-prev">Previous</button>
+                            <button type="button" class="btn btn-primary btn-next">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Review & Confirm -->
+                    <div class="form-step">
+                        <h2>Review & Confirm</h2>
+                        <p>Please review your booking details before submitting</p>
+                        
+                        <div class="service-card" style="border: 1px solid var(--border-color); margin-bottom: var(--spacing-md);">
+                            <div class="service-content">
+                                <h3>Booking Summary</h3>
+                                <div id="booking-summary">
+                                    <!-- Booking summary will be populated by JavaScript -->
+                                    <p><strong>Service:</strong> <span id="summary-service"></span></p>
+                                    <p><strong>Date & Time:</strong> <span id="summary-datetime"></span></p>
+                                    <p><strong>Name:</strong> <span id="summary-name"></span></p>
+                                    <p><strong>Phone:</strong> <span id="summary-phone"></span></p>
+                                    <p><strong>Email:</strong> <span id="summary-email"></span></p>
+                                    <p><strong>Address:</strong> <span id="summary-address"></span></p>
+                                    <p><strong>City:</strong> <span id="summary-city"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="terms_agreement" name="terms_agreement" required>
+                                I agree to the <a href="terms.html" target="_blank">Terms & Conditions</a> <span style="color: var(--error-color);">*</span>
+                            </label>
+                            <div id="terms_agreement-error" class="error-message"></div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-prev">Previous</button>
+                            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>PujaSetu</h3>
+                <p>Book trusted purohits and puja services across Nepal. Connecting devotees with experienced purohits since 2023.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">t</a>
+                    <a href="#" aria-label="Instagram">i</a>
+                    <a href="#" aria-label="YouTube">y</a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>📧 info@pujasetu.example</li>
+                    <li>📞 +977-XXXXXXXXXX</li>
+                    <li>📍 Kathmandu, Nepal</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container footer-bottom">
+            <p>&copy; 2023 PujaSetu. All rights reserved. | <a href="terms.html">Terms & Conditions</a></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+    <script>
+        // Handle city selection
+        document.getElementById('city').addEventListener('change', function() {
+            const otherCityField = document.getElementById('other_city');
+            const otherCityLabel = document.getElementById('other_city_label');
+            
+            if (this.value === 'Other') {
+                otherCityField.style.display = 'block';
+                otherCityLabel.style.display = 'block';
+                otherCityField.required = true;
+            } else {
+                otherCityField.style.display = 'none';
+                otherCityLabel.style.display = 'none';
+                otherCityField.required = false;
+            }
+        });
+        
+        // Populate booking summary
+        function updateBookingSummary() {
+            document.getElementById('summary-service').textContent = document.getElementById('service').value;
+            document.getElementById('summary-datetime').textContent = 
+                document.getElementById('preferred_date').value + ' at ' + 
+                document.getElementById('preferred_time').value;
+            document.getElementById('summary-name').textContent = document.getElementById('name').value;
+            document.getElementById('summary-phone').textContent = document.getElementById('phone').value;
+            document.getElementById('summary-email').textContent = document.getElementById('email').value;
+            document.getElementById('summary-address').textContent = document.getElementById('address').value;
+            
+            const city = document.getElementById('city').value;
+            const otherCity = document.getElementById('other_city').value;
+            document.getElementById('summary-city').textContent = city === 'Other' ? otherCity : city;
+        }
+        
+        // Update summary when moving to the review step
+        document.querySelectorAll('.btn-next').forEach(button => {
+            button.addEventListener('click', function() {
+                // Check if we're moving to the review step
+                const nextStep = this.closest('.form-step').nextElementSibling;
+                if (nextStep && nextStep.querySelector('#booking-summary')) {
+                    updateBookingSummary();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

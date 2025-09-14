@@ -1,0 +1,13 @@
+# PujaSetu Admin Protection
+# Protect admin area with basic HTTP authentication
+
+AuthType Basic
+AuthName "Admin Area"
+AuthUserFile /Users/parashshah/pujasetu/admin/.htpasswd
+Require valid-user
+
+# Allow access to bookings API without authentication
+<Files "bookings.php">
+    Satisfy Any
+    Allow from all
+</Files>

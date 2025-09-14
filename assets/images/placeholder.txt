@@ -1,0 +1,9 @@
+This directory contains image assets for the PujaSetu website.
+Image files would typically include:
+- hero-bg.jpg (Hero background image)
+- akhand-paath.jpg (Akhand Paath service image)
+- ganesh-pujan.jpg (Ganesh Pujan service image)
+- laxmi-puja.jpg (Laxmi Puja service image)
+- And other puja service images
+
+For a complete implementation, replace these placeholders with actual images.
